@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Azure Resort & Spa – T-Goda</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f3f4f6; color: #111827; font-size: 14px; }
+a { text-decoration: none; color: inherit; }
+button { font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+svg { display: inline-block; vertical-align: middle; }
+
+/* NAVBAR */
+.navbar { display: flex; align-items: center; height: 56px; padding: 0 32px; border-bottom: 1px solid #e5e7eb; background: #fff; }
+.nav-logo { font-size: 18px; font-weight: 800; color: #111; margin-right: 32px; }
+.nav-logo .blue { color: #2563eb; }
+.nav-links { display: flex; gap: 24px; list-style: none; flex: 1; }
+.nav-links a { font-size: 13.5px; color: #6b7280; font-weight: 500; }
+.nav-links a.active { color: #2563eb; font-weight: 600; border-bottom: 2px solid #2563eb; padding-bottom: 1px; }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.btn-signin { background: none; border: none; font-size: 13.5px; font-weight: 500; color: #374151; padding: 8px 12px; }
+.btn-create { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; }
+
+/* PAGE */
+.page { padding: 0 32px 60px; }
+
+/* BREADCRUMB */
+.crumb { display: flex; align-items: center; gap: 6px; padding: 80px 0 12px; font-size: 13px; color: #6b7280; }
+.crumb a { color: #6b7280; }
+.crumb .sep { color: #d1d5db; }
+.crumb .cur { color: #111; font-weight: 600; }
+
+/* HOTEL HEADER */
+.star-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.stars { font-size: 18px; color: #f59e0b; letter-spacing: 1px; }
+.badge-resort { background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+.h-title { font-size: 16px; font-weight: 600; color: #111; margin-bottom: 4px; letter-spacing: 0; }
+.h-addr { font-size: 13px; color: #6b7280; display: flex; align-items: center; gap: 5px; }
+.h-addr a { color: #2563eb; font-weight: 600; }
+.hh-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.hh-actions { display: flex; align-items: center; gap: 10px; }
+.btn-action { display: flex; align-items: center; gap: 7px; border: 1px solid #e5e7eb; background: #fff; border-radius: 8px; padding: 9px 16px; font-size: 13px; font-weight: 600; color: #374151; }
+.btn-book-now { background: #be1238; color: #fff; border: none; border-radius: 8px; padding: 10px 24px; font-size: 14px; font-weight: 700; }
+
+/* ── PHOTO GRID ──
+   Layout từ ảnh:
+   Col1(lớn, span 2 row) | Col2(nhỏ trên) | Col3(nhỏ trên)
+                          | Col2(nhỏ dưới) | Col3(nhỏ dưới)
+   Tỷ lệ col: ~52% : 24% : 24%
+*/
+.photo-grid {
+  display: grid;
+  grid-template-columns: 52% 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 6px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  height: 446px;
+}
+.ph-main {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  background-image: url('https://i.ibb.co/4gjtD8DG/08e2fdfc079bce2d499e1a5764bed2af7dae6938.png');
+  background-size: cover;
+  background-position: center;
+}
+.ph-s1 { background-image: url('https://i.ibb.co/C5Z0fZfn/7b41a755066a28de9a505c66cf182bca221b580f.png'); background-size: cover; background-position: center; }
+.ph-s2 { background-image: url('https://i.ibb.co/84DfBXt6/ecae6cef100ff1aa46b254f957ac9fc0e7a38276.png'); background-size: cover; background-position: center; }
+.ph-s3 { background-image: url('https://i.ibb.co/9HTVZm3w/9e24946eae6ec5ba41422d1d2463d5c368069501.png'); background-size: cover; background-position: center; }
+.ph-s4 { background-image: url('https://i.ibb.co/YTQ79RgQ/Container-7.png'); background-size: cover; background-position: center; position: relative; }
+.ph-count {
+  position: absolute; bottom: 12px; right: 12px;
+  background: rgba(0,0,0,.65); color: #fff;
+  font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 6px;
+}
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 290px; gap: 28px; }
+
+/* LEFT */
+.ov-title { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 10px; }
+.ov-text { font-size: 13px; color: #374151; line-height: 1.75; margin-bottom: 22px; }
+.am-title { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 14px; }
+.am-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px 24px; margin-bottom: 14px; }
+.am-item { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #374151; }
+.am-icon { font-size: 16px; flex-shrink: 0; }
+.see-all { font-size: 13px; color: #2563eb; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+
+/* RIGHT */
+.score-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+.sc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.sc-lbl { font-size: 15px; font-weight: 700; color: #111; }
+.sc-sub { font-size: 12px; color: #6b7280; margin-top: 2px; }
+.sc-num-box { background: #2563eb; color: #fff; font-size: 20px; font-weight: 800; padding: 6px 13px; border-radius: 8px; }
+.bar-row { margin-bottom: 12px; }
+.bar-row:last-child { margin-bottom: 0; }
+.bar-label { display: flex; justify-content: space-between; font-size: 12.5px; color: #374151; margin-bottom: 5px; }
+.bar-track { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; background: #2563eb; border-radius: 3px; }
+
+.map-card { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+.map-box { height: 148px; position: relative; overflow: hidden; }
+.map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.map-pin { position: absolute; top: 50%; left: 55%; transform: translate(-50%,-50%); font-size: 22px; }
+.map-info { padding: 12px 16px; }
+.map-place { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 3px; }
+.map-walk { font-size: 12px; color: #6b7280; }
+
+/* ROOM SELECT */
+.room-section { margin-top: 36px; }
+.room-section-title { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 18px; letter-spacing: -0.3px; }
+
+.room-table { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #fff; }
+.room-thead {
+  display: grid;
+  grid-template-columns: 2.4fr 0.9fr 1.3fr 2fr 0.85fr;
+  background: #f9fafb;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.room-thead span { font-size: 12.5px; font-weight: 700; color: #6b7280; }
+
+.room-row {
+  display: grid;
+  grid-template-columns: 2.4fr 0.9fr 1.3fr 2fr 0.85fr;
+  padding: 20px 20px;
+  border-bottom: 1px solid #f3f4f6;
+  align-items: start;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+.room-row:nth-child(2) {
+  border-left: 3px solid #2563eb;
+  background: #eef2ff;
+}
+.room-row:last-child { border-bottom: none; }
+
+.rr-name-badge { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+.rr-name { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 3px; }
+.badge-ltd { background: #be1238; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.3px; flex-shrink: 0; text-align: left; line-height: 1.5; }
+.rr-specs { font-size: 12px; color: #6b7280; line-height: 1.6; margin-top: 2px; }
+.rr-link { font-size: 12px; color: #2563eb; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; margin-top: 7px; cursor: pointer; }
+
+.rr-sleeps { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; padding-top: 2px; }
+.person { font-size: 15px; }
+
+.rr-orig { font-size: 12px; color: #9ca3af; text-decoration: line-through; margin-bottom: 1px; }
+.rr-now { font-size: 22px; font-weight: 800; color: #111; line-height: 1.1; }
+.rr-now.red { color: #be1238; }
+.rr-inc { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+.rr-opts { list-style: none; }
+.rr-opts li { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: #374151; margin-bottom: 6px; line-height: 1.4; }
+.rr-opts li:last-child { margin-bottom: 0; }
+.ck { color: #059669; font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: -1px; }
+.urgent { color: #be1238; font-weight: 600; font-size: 12px; }
+
+.btn-select { width: 100%; border: none; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 700; }
+.btn-sel-red { background: #be1238; color: #fff; }
+.btn-sel-blue { background: #2563eb; color: #fff; }
+
+/* REVIEWS */
+.reviews-section { margin-top: 72px; padding-top: 28px; }
+.rev-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.rev-title { font-size: 16px; font-weight: 700; color: #111; }
+.read-all { font-size: 13px; color: #2563eb; font-weight: 600; }
+.rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.rev-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+.rv-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.rv-stars { font-size: 13px; color: #f59e0b; }
+.rv-date { font-size: 11.5px; color: #9ca3af; }
+.rv-text { font-size: 13px; color: #374151; line-height: 1.7; margin-bottom: 14px; font-style: italic; }
+.rv-author { display: flex; align-items: center; gap: 10px; }
+.rv-av { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.av-sm { background: #e8e8f0; color: #6b7280; }
+.av-jw { background: #fce8e8; color: #be1238; }
+.av-ak { background: #fde8d8; color: #c2410c; }
+.rv-name { font-size: 13px; font-weight: 700; color: #111; }
+.rv-country { font-size: 11.5px; color: #9ca3af; }
+
+/* FOOTER */
+footer { margin-top: 52px; padding: 40px 32px 24px; border-top: 1px solid #e5e7eb; background: #f3f4f6; }
+.f-grid { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; }
+.f-cols-right { display: flex; gap: 100px; }
+.f-name { font-size: 20px; font-weight: 800; color: #111; margin-bottom: 10px; }
+.f-brand p { font-size: 12.5px; color: #6b7280; line-height: 1.7; margin-bottom: 16px; }
+.f-soc { display: flex; gap: 10px; }
+.f-col h4 { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 14px; }
+.f-col ul { list-style: none; }
+.f-col li { margin-bottom: 10px; }
+.f-col a { font-size: 12.5px; color: #6b7280; }
+.f-bot { font-size: 12px; color: #6b7280; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="page1-2.html" class="nav-logo" style="color:#2563eb;">T-Goda</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Hotels</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="#">Bundles</a></li>
+    <li><a href="#">Activities</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-signin">Sign In</button>
+    <button class="btn-create">Create Account</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- BREADCRUMB -->
+  <div class="crumb">
+    <a href="page1-2.html">Home</a><span class="sep"> › </span>
+    <a href="page2.html">Greece</a><span class="sep"> › </span>
+    <a href="page2.html">Crete Hotels</a><span class="sep"> › </span>
+    <span class="cur">Grand Azure Resort &amp; Spa</span>
+  </div>
+
+  <!-- HOTEL HEADER -->
+  <div class="hh-top">
+    <div>
+      <div class="star-row">
+        <span style="display:inline-flex;gap:2px;align-items:center;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" alt="star" style="height:20px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" alt="star" style="height:20px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" alt="star" style="height:20px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" alt="star" style="height:20px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" alt="star" style="height:20px;"></span>
+        <span class="badge-resort">RESORT</span>
+      </div>
+      <div class="h-title">Grand Azure Resort &amp; Spa, Elounda</div>
+      <div class="h-addr">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Elounda Bay, Crete, 72053, Greece &nbsp;<a href="#">Show on map</a>
+      </div>
+    </div>
+    <div class="hh-actions">
+      <button class="btn-action">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+      <button class="btn-action">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Save
+      </button>
+      <button class="btn-book-now">Book Now</button>
+    </div>
+  </div>
+
+  <!-- PHOTO GRID: 1 big left (2 rows tall) + 2x2 right -->
+  <div class="photo-grid">
+    <div class="ph-main"></div>
+    <div class="ph-s1"></div>
+    <div class="ph-s2"></div>
+    <div class="ph-s3"></div>
+    <div class="ph-s4"></div>
+  </div>
+
+  <!-- TWO COL -->
+  <div class="two-col">
+    <!-- LEFT -->
+    <div>
+      <div class="ov-title">Overview</div>
+      <div class="ov-text">Experience unparalleled luxury at the Grand Azure Resort &amp; Spa, nestled on the pristine shores of Elounda Bay. This architectural masterpiece blends traditional Cretan charm with ultra-modern design, offering guests breathtaking panoramic views of the Mediterranean. Whether you're seeking a romantic getaway or a rejuvenation retreat, our world-class amenities and personalized service ensure a stay that transcends the ordinary.</div>
+
+      <div class="am-title">Popular Amenities</div>
+      <div class="am-grid">
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/XrTy8qtg/Container-8.png" alt="Pools" style="width:20px;height:20px;"></span> 3 Outdoor Pools</div>
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/kZRNJZr/Container-9.png" alt="Spa" style="width:20px;height:20px;"></span> Full-service Spa</div>
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/WNV8kqwZ/Icon.png" alt="Restaurants" style="width:20px;height:20px;"></span> 5 Restaurants</div>
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/rf2MvPdw/Container-10.png" alt="Fitness" style="width:20px;height:20px;"></span> Gym &amp; Fitness</div>
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/39nj2PcZ/Icon-1.png" alt="Wi-Fi" style="width:20px;height:20px;"></span> Free High-speed Wi-Fi</div>
+        <div class="am-item"><span class="am-icon"><img src="https://i.ibb.co/WWLgbg6N/Icon-2.png" alt="Beach" style="width:20px;height:20px;"></span> Private Beach</div>
+      </div>
+      <div class="see-all">See all 45 amenities <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="score-card">
+        <div class="sc-top">
+          <div><div class="sc-lbl">Excellent</div><div class="sc-sub">1,248 verified reviews</div></div>
+          <div class="sc-num-box">9.2</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Cleanliness</span><span>9.5</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Service</span><span>9.2</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Location</span><span>8.9</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:89%"></div></div>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <div class="map-box"><img src="https://i.ibb.co/MFmr5MX/8ea6d101b58d5963fb489724a5d40aa510f2bbbc.png" alt="Map"></div>
+        <div class="map-info">
+          <div class="map-place">Near Spinalonga Island</div>
+          <div class="map-walk">15 min walk to city center</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECT ROOM -->
+  <div class="room-section">
+    <div class="room-section-title">Select Your Room</div>
+    <div class="room-table">
+      <div class="room-thead">
+        <span>Room Type</span>
+        <span>Sleeps</span>
+        <span>Today's Price</span>
+        <span>Options</span>
+        <span></span>
+      </div>
+
+      <!-- ROW 1 -->
+      <div class="room-row">
+        <div>
+          <div class="rr-name-badge">
+            <div class="rr-name">Presidential Sea Front Suite</div>
+            <span class="badge-ltd">LIMITED TIME<br>OFFER</span>
+          </div>
+          <div class="rr-specs">85m² • Panoramic Sea View • Infinity Pool Access</div>
+          <div class="rr-link">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Room details
+          </div>
+        </div>
+        <div class="rr-sleeps">
+          <span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span>
+        </div>
+        <div>
+          <div class="rr-orig">$1,295</div>
+          <div class="rr-now red">$862</div>
+          <div class="rr-inc">Includes taxes &amp; fees</div>
+        </div>
+        <ul class="rr-opts">
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> Free Airport Transfer</li>
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> All-Inclusive Premium</li>
+          <li><span class="urgent">Only 1 room left!</span></li>
+        </ul>
+        <div><button class="btn-select btn-sel-red">Select</button></div>
+      </div>
+
+      <!-- ROW 2 -->
+      <div class="room-row">
+        <div>
+          <div class="rr-name">Deluxe Garden View Room</div>
+          <div class="rr-specs">32m² • Balcony • Garden View • 1 King Bed</div>
+          <div class="rr-link">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Room details
+          </div>
+        </div>
+        <div class="rr-sleeps">
+          <span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span>
+        </div>
+        <div>
+          <div class="rr-orig">$345</div>
+          <div class="rr-now">$264</div>
+          <div class="rr-inc">Includes taxes &amp; fees</div>
+        </div>
+        <ul class="rr-opts">
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> Free Cancellation</li>
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> Breakfast Included</li>
+        </ul>
+        <div><button class="btn-select btn-sel-blue">Select</button></div>
+      </div>
+
+      <!-- ROW 3 -->
+      <div class="room-row">
+        <div>
+          <div class="rr-name">Junior Suite with Private Pool</div>
+          <div class="rr-specs">45m² • Private Pool • Sea View • King Bed</div>
+          <div class="rr-link">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Room details
+          </div>
+        </div>
+        <div class="rr-sleeps">
+          <span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person"><img src="https://i.ibb.co/spjgbnM1/Container-11.png" alt="person" style="width:15px;height:15px;"></span><span class="person" style="font-size:12px"><img src="https://i.ibb.co/N2YMDpFS/Container-12.png" alt="baby" style="width:12px;height:12px;"></span>
+        </div>
+        <div>
+          <div class="rr-orig">$626</div>
+          <div class="rr-now">$445</div>
+          <div class="rr-inc">Includes taxes &amp; fees</div>
+        </div>
+        <ul class="rr-opts">
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> Free Cancellation</li>
+          <li><span class="ck"><img src="https://i.ibb.co/DfVwPkfJ/Icon-3.png" alt="checkmark" style="width:16px;height:16px;"></span> All-Inclusive</li>
+          <li><span class="urgent">Only 2 rooms left!</span></li>
+        </ul>
+        <div><button class="btn-select btn-sel-blue">Select</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUEST REVIEWS -->
+  <div class="reviews-section">
+    <div class="rev-hd">
+      <div class="rev-title">Guest Reviews</div>
+      <a href="#" class="read-all">Read all 1,248 reviews</a>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rv-top">
+          <div class="rv-stars"><span style="display:inline-flex;gap:1px;align-items:center;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"></span></div>
+          <div class="rv-date">May 12, 2024</div>
+        </div>
+        <div class="rv-text">"An absolute paradise. The views from the Presidential Suite are unmatched. The service was impeccable from start to finish."</div>
+        <div class="rv-author">
+          <div class="rv-av"><img src="https://i.ibb.co/BVJZF76T/Background.png" style="width:34px;height:34px;border-radius:50%;object-fit:cover;"></div>
+          <div><div class="rv-name">Sophia Martinez</div><div class="rv-country">United Kingdom</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rv-top">
+          <div class="rv-stars"><span style="display:inline-flex;gap:1px;align-items:center;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/6cb5ch9W/Container-22.png" style="height:13px;"></span></div>
+          <div class="rv-date">Apr 28, 2024</div>
+        </div>
+        <div class="rv-text">"Excellent facilities and great breakfast selection. The private beach is beautiful, though the city center is a bit of a walk."</div>
+        <div class="rv-author">
+          <div class="rv-av"><img src="https://i.ibb.co/8LbBLsp9/Background-1.png" style="width:34px;height:34px;border-radius:50%;object-fit:cover;"></div>
+          <div><div class="rv-name">James Wilson</div><div class="rv-country">United States</div></div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rv-top">
+          <div class="rv-stars"><span style="display:inline-flex;gap:1px;align-items:center;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/mC4sMnJ4/Container-20.png" style="height:13px;"><img src="https://i.ibb.co/6cb5ch9W/Container-22.png" style="height:13px;"></span></div>
+          <div class="rv-date">Apr 15, 2024</div>
+        </div>
+        <div class="rv-text">"The spa treatments were heavenly. Truly a five-star experience. We will definitely be coming back next summer."</div>
+        <div class="rv-author">
+          <div class="rv-av"><img src="https://i.ibb.co/zHLh7Rvg/Background-2.png" style="width:34px;height:34px;border-radius:50%;object-fit:cover;"></div>
+          <div><div class="rv-name">Anna Kowalski</div><div class="rv-country">Germany</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-grid">
+    <div class="f-brand">
+      <div class="f-name">T-Goda</div>
+      <p>Making world travel accessible, affordable, and delightful<br>for everyone since 2024. Your journey starts here.</p>
+      <div class="f-soc">
+        <img src="https://i.ibb.co/NdTFvM7h/Italic-Text.png" alt="Facebook" style="height:24px;">
+        <img src="https://i.ibb.co/NdBZfsfs/Italic-Text-1.png" alt="Twitter" style="height:24px;">
+        <img src="https://i.ibb.co/gLLL2Jy0/Italic-Text-2.png" alt="Instagram" style="height:24px;">
+      </div>
+    </div>
+    <div class="f-cols-right">
+      <div class="f-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li></ul></div>
+      <div class="f-col"><h4>Support</h4><ul><li><a href="#">Support</a></li><li><a href="#">Mobile App</a></li></ul></div>
+      <div class="f-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+  </div>
+  <div class="f-bot">© 2024 T-Goda Booking. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

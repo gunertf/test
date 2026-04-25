@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Results – T-Goda</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fff; color: #111827; font-size: 14px; }
+a { text-decoration: none; color: inherit; }
+button, input, select, textarea { font-family: 'Plus Jakarta Sans', sans-serif; }
+button { cursor: pointer; }
+svg { display: inline-block; vertical-align: middle; }
+
+/* NAVBAR */
+.navbar { display: flex; align-items: center; height: 56px; padding: 0 32px; border-bottom: 1px solid #e5e7eb; background: #fff; }
+.nav-logo { font-size: 18px; font-weight: 800; color: #2563eb; margin-right: 32px; }
+.nav-logo .blue { color: #2563eb; }
+.nav-links { display: flex; gap: 24px; list-style: none; flex: 1; }
+.nav-links a { font-size: 13.5px; color: #6b7280; font-weight: 500; }
+.nav-links a.active { color: #2563eb; font-weight: 600; border-bottom: 2px solid #2563eb; padding-bottom: 1px; }
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.btn-signin { background: none; border: none; font-size: 13.5px; font-weight: 500; color: #374151; padding: 8px 12px; }
+.btn-create { background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; }
+
+/* SEARCH BAR TOP */
+.top-search { background: #f9fafb; border-bottom: 1px solid #e5e7eb; padding: 14px 32px; }
+.ts-row { display: flex; align-items: center; gap: 12px; }
+.ts-field {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  padding: 10px 16px; cursor: pointer;
+}
+.ts-field-label { font-size: 11px; color: #6b7280; font-weight: 500; margin-bottom: 1px; }
+.ts-field-val { font-size: 13.5px; color: #111; font-weight: 600; }
+.ts-dest { min-width: 220px; }
+.ts-dates { min-width: 170px; }
+.ts-travelers { min-width: 170px; }
+.btn-update { margin-left: auto; background: #2563eb; color: #fff; border: none; border-radius: 10px; padding: 12px 28px; font-size: 13.5px; font-weight: 700; }
+
+/* LAYOUT */
+.layout { display: flex; padding: 20px 32px 48px; gap: 0; }
+
+/* SIDEBAR */
+.sidebar { width: 192px; flex-shrink: 0; padding-right: 20px; }
+.filter-hd { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; color: #111; margin-bottom: 20px; }
+.fs { margin-bottom: 20px; }
+.fs-title { font-size: 12.5px; font-weight: 700; color: #111; margin-bottom: 9px; }
+.price-rng { display: flex; justify-content: space-between; font-size: 11.5px; color: #6b7280; margin-bottom: 7px; }
+.price-slider { width: 100%; height: 6px; accent-color: #e5e7eb; cursor: pointer; }
+.fo { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; cursor: pointer; }
+.fo input[type=checkbox] { width: 14px; height: 14px; accent-color: #2563eb; cursor: pointer; flex-shrink: 0; }
+.fo label { font-size: 12.5px; color: #374151; cursor: pointer; line-height: 1; }
+.stars { display: flex; gap: 1px; font-size: 13px; color: #f59e0b; }
+.stars .e { color: #f5b700; font-weight: 700; }
+
+/* MAP WIDGET */
+.map-w { margin-top: 6px; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; position: relative; }
+.map-bg { height: 116px; background: url('https://i.ibb.co/hJQ5W80k/Map-CTA.png') center center/cover no-repeat; }
+.map-btn-abs { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: #111; display: flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.10); }
+
+/* RESULTS */
+.results { flex: 1; min-width: 0; }
+.results-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.res-count { font-size: 17px; font-weight: 800; color: #111; }
+.sort-row { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6b7280; }
+.sort-sel { border: 1px solid #e5e7eb; border-radius: 7px; padding: 6px 26px 6px 10px; font-size: 13px; font-family: 'Plus Jakarta Sans',sans-serif; color: #2563eb; font-weight: 600; outline: none; cursor: pointer; appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 7px center; }
+
+/* FLASH DEALS BOX */
+.flash-box { border: 2px solid #2563eb; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.flash-hd { display: flex; align-items: center; justify-content: space-between; padding: 11px 18px; background: #fff; }
+.flash-label { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; color: #111; }
+.flash-timer-row { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #6b7280; }
+.timer-blocks { display: flex; gap: 4px; align-items: center; }
+.t-blk { background: #111827; color: #fff; border-radius: 4px; padding: 3px 7px; font-size: 13px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
+.t-sep { font-weight: 800; color: #111; }
+
+.flash-row { display: flex; align-items: stretch; border-top: 1px solid #e5e7eb; }
+.flash-img { width: 168px; height: 120px; flex-shrink: 0; position: relative; }
+ .fi1 { 
+  background: url('https://i.ibb.co/605RnBkc/85930ae4f3e33e077a0ac301e3eaf76ed7ac32da.png') center center/cover no-repeat;
+}
+.fi2 { background: url('https://i.ibb.co/XZjzqDsV/Emerald-Jungle-Retreat.png') center center/cover no-repeat; }
+.fi3 { background: url('https://i.ibb.co/GfTnRTVt/Seminyak-Shores-Club.png') center center/cover no-repeat; }
+.flash-off { position: absolute; top: 10px; left: 10px; background: #be1238; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 5px; }
+.flash-body { flex: 1; padding: 16px 16px; }
+.flash-name { font-size: 14.5px; font-weight: 700; color: #111; }
+.flash-stars { display: flex; gap: 1px; font-size: 13px; color: #f59e0b; margin: 3px 0; }
+.flash-loc { font-size: 12px; color: #6b7280; }
+.flash-price-col { padding: 16px 18px 16px 8px; text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+.f-orig { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
+.f-now { font-size: 22px; font-weight: 800; color: #111; line-height: 1.1; }
+.f-night { font-size: 11px; color: #6b7280; }
+.btn-claim { background: #be1238; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 700; margin-top: 8px; }
+
+/* HOTEL CARD */
+.hotel-card { display: flex; border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.hotel-img { width: 256px; height: 200px; flex-shrink: 0; position: relative; }
+.hi1 { background: url('https://i.ibb.co/Xx7NpFZ5/The-Azure-Serenity-Resort-1.png') center center/cover no-repeat; }
+.hi2 { background: url('https://i.ibb.co/fV3BC2cJ/The-Palms-Sanctuary-1.png') center center/cover no-repeat; }
+.hi3 { background: url('https://i.ibb.co/d0vDyHwX/Lumina-Beach-Villas.png') center center/cover no-repeat; }
+.top-choice-badge { position: absolute; top: 10px; left: 10px; background: #fff; border: 1px solid #e5e7eb; border-radius: 20px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: #2563eb; display: flex; align-items: center; gap: 5px; } .top-choice-icon { width: 15px; height: 15px; object-fit: contain; }
+.hotel-body { flex: 1; padding: 18px 20px; display: flex; flex-direction: column; min-width: 0; }
+.hb-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.h-name { font-size: 15.5px; font-weight: 700; color: #111; }
+.h-stars { display: flex; gap: 1px; font-size: 13px; color: #f59e0b; margin-top: 3px; }
+.score-box { text-align: right; flex-shrink: 0; margin-left: 12px; }
+.sc-label { font-size: 11.5px; font-weight: 600; }
+.sc-num { font-size: 20px; font-weight: 800; color: #111; line-height: 1.1; }
+.sc-rev { font-size: 11px; color: #9ca3af; }
+.sc-ex { color: #2563eb; }
+.sc-exc { color: #059669; }
+.sc-gr { color: #6366f1; }
+.h-loc { font-size: 12.5px; color: #6b7280; margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+.h-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.h-tag { border: 1px solid #e5e7eb; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; color: #374151; display: flex; align-items: center; gap: 5px; }
+.h-footer { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+.h-note { font-size: 12px; }
+.h-note.red { color: #be1238; }
+.h-note.blue { color: #2563eb; }
+.h-note.gray { color: #6b7280; }
+.h-price-col { text-align: right; }
+.h-orig { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
+.h-now { font-size: 21px; font-weight: 800; color: #111; }
+.h-night { font-size: 11.5px; color: #6b7280; }
+.btn-book { background: #be1238; color: #fff; border: none; border-radius: 8px; padding: 10px 22px; font-size: 13.5px; font-weight: 700; margin-top: 8px; display: block; }
+
+/* PAGINATION */
+.pagination { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 28px; }
+.pg-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; font-size: 13.5px; color: #374151; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pg-btn.act { background: #2563eb; color: #fff; border-color: #2563eb; font-weight: 700; }
+.pg-btn:hover:not(.act) { background: #f9fafb; }
+.pg-dots { font-size: 14px; color: #9ca3af; padding: 0 4px; }
+
+/* FOOTER */
+footer { margin-top: 0; padding: 40px 32px 24px; border-top: 1px solid #e5e7eb; }
+.f-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+.f-name { font-size: 17px; font-weight: 800; color: #111; margin-bottom: 10px; }
+.f-brand p { font-size: 12.5px; color: #6b7280; line-height: 1.7; max-width: 205px; margin-bottom: 16px; }
+.f-soc { display: flex; gap: 10px; }
+.f-col h4 { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 14px; }
+.f-col ul { list-style: none; }
+.f-col li { margin-bottom: 10px; }
+.f-col a { font-size: 12.5px; color: #6b7280; }
+.f-bot { border-top: 1px solid #e5e7eb; padding-top: 18px; font-size: 12px; color: #9ca3af; }
+
+/* ===== Desktop layout tuned to match provided reference screenshot ===== */
+body{
+  background:#f6f8fb;
+  color:#182230;
+}
+
+.navbar{
+  height:72px;
+  padding:0 30px;
+  background:#fff;
+  border-bottom:1px solid #e4e7ec;
+}
+.nav-logo{
+  font-size:28px;
+  margin-right:44px;
+}
+.nav-links{gap:34px;}
+.nav-links a{
+  font-size:14px;
+  color:#334155;
+}
+.nav-links a.active{
+  color:#0065c9;
+  border-bottom:3px solid #0065c9;
+  padding-bottom:6px;
+}
+.nav-right{gap:24px;}
+.btn-signin{
+  font-size:13.5px;
+  font-weight:700;
+  color:#263446;
+}
+.btn-create{
+  border-radius:8px;
+  background:#0065c9;
+  padding:13px 22px;
+  font-size:13.5px;
+  box-shadow:0 3px 8px rgba(0,101,201,.22);
+}
+
+.top-search{
+  background:#f5f7fa;
+  border-bottom:1px solid #e7eaf0;
+  padding:90px 28px 24px;
+}
+.ts-row{
+  gap:20px;
+  max-width:1380px;
+  margin:0 auto;
+}
+.ts-field{
+  height:64px;
+  border-radius:12px;
+  border:1px solid #d5dae5;
+  background:#e9ecf6;
+  padding:10px 18px;
+  gap:14px;
+}
+.ts-field svg{stroke:#0065c9;}
+.ts-dest{flex:1; min-width:0;}
+.ts-dates{width:248px; min-width:248px;}
+.ts-travelers{width:210px; min-width:210px;}
+.ts-field-label{
+  font-size:12px;
+  color:#667085;
+  font-weight:500;
+}
+.ts-field-val{
+  font-size:14px;
+  font-weight:600;
+  color:#101828;
+}
+.btn-update{
+  margin-left:0;
+  width:196px;
+  height:58px;
+  border-radius:10px;
+  background:#0065c9;
+  font-size:16px;
+  font-weight:400;
+  box-shadow:0 8px 18px rgba(0,101,201,.24);
+}
+
+.layout{
+  max-width:1380px;
+  margin:0 auto;
+  padding:28px 28px 330px;
+  gap:28px;
+}
+
+.sidebar{
+  width:288px;
+  padding-right:0;
+}
+.filter-card{
+  background:#fff;
+  border-radius:12px;
+  padding:22px 20px 24px;
+  box-shadow:0 8px 22px rgba(16,24,40,.08);
+  margin-bottom:36px;
+}
+.filter-hd{
+  color:#101828;
+  margin-bottom:28px;
+  font-size:18px;
+}
+.filter-hd svg{stroke:#0065c9;}
+.fs{margin-bottom:24px;}
+.fs-title{
+  font-size:14px;
+  margin-bottom:13px;
+}
+.price-rng{
+  font-size:12px;
+  font-weight:700;
+}
+.price-slider{
+  height:6px;
+  accent-color:#e5e7eb;
+  cursor:pointer;
+}
+.price-slider::-webkit-slider-runnable-track{
+  height:6px;
+  background:#e5e7eb;
+  border-radius:999px;
+}
+.price-slider::-webkit-slider-thumb{
+  width:0;
+  height:0;
+  opacity:0;
+  border:none;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.price-slider::-moz-range-track{
+  height:6px;
+  background:#e5e7eb;
+  border-radius:999px;
+}
+.price-slider::-moz-range-progress{
+  height:6px;
+  background:#e5e7eb;
+  border-radius:999px;
+}
+.price-slider::-moz-range-thumb{
+  width:0;
+  height:0;
+  opacity:0;
+  border:none;
+}
+.fo{
+  margin-bottom:10px;
+  gap:12px;
+}
+.fo input[type=checkbox]{
+  width:20px;
+  height:20px;
+  border-radius:4px;
+}
+.fo label{
+  font-size:14px;
+  color:#344054;
+}
+.stars{
+  font-size:19px;
+  letter-spacing:1px;
+}
+
+.map-w{
+  border:none;
+  border-radius:12px;
+  height:178px;
+  box-shadow:0 8px 20px rgba(16,24,40,.08);
+}
+.map-bg{
+  height:178px;
+  background:url('https://i.ibb.co/hJQ5W80k/Map-CTA.png') center/cover no-repeat;
+}
+.map-btn-abs{
+  bottom:54px;
+  padding:12px 22px;
+  border-radius:999px;
+  color:#0065c9;
+  font-weight:800;
+  font-size:16px;
+  box-shadow:0 8px 20px rgba(16,24,40,.18);
+}
+
+.results-hd{
+  height:36px;
+  margin-bottom:20px;
+}
+.res-count{
+  font-size:25px;
+  font-weight:500;
+  color:#1f2937;
+}
+.sort-row{
+  font-size:12px;
+  gap:18px;
+}
+.sort-sel{
+  border:none;
+  background-color:transparent;
+  color:#0065c9;
+  font-size:16px;
+  font-weight:600;
+}
+
+.flash-box{
+  border:5px solid #0065c9;
+  border-radius:18px;
+  overflow:hidden;
+  background:#fff;
+  margin-bottom:20px;
+  box-shadow:0 7px 18px rgba(16,24,40,.08);
+}
+.flash-hd{
+  height:58px;
+  padding:0 24px;
+  background:#fae8ef;
+}
+.flash-label{
+  color:#b80f46;
+  font-size:18px;
+  font-weight:500;
+}
+.flash-timer-row{
+  font-size:12px;
+  font-weight:500;
+  color:#475467;
+  gap:10px;
+}
+.timer-blocks{
+  min-width:142px;
+  height:32px;
+  justify-content:center;
+  gap:8px;
+  padding:0 18px;
+  background:#b80f46;
+  border-radius:6px;
+  color:#fff;
+}
+.t-blk{
+  background:transparent;
+  border-radius:0;
+  padding:0;
+  color:#fff;
+  font-size:12px;
+  line-height:1;
+  font-weight:800;
+}
+.t-sep{
+  color:#fff;
+  font-weight:800;
+}
+.flash-row{
+  height:217px;
+  border-top:1px solid #edf0f5;
+}
+.flash-img{
+  width:288px;
+  height:217px;
+}
+.flash-off{
+  top:14px;
+  left:16px;
+  background:#bf1d52;
+  border-radius:14px;
+  padding:5px 16px;
+  font-size:13px;
+}
+.flash-body{
+  padding:72px 20px 0 22px;
+}
+.flash-name{
+  display:inline-block;
+  font-size:20px;
+  font-weight:500;
+  margin-right:8px;
+}
+.flash-stars{
+  display:inline-flex;
+  font-size:14px;
+}
+.flash-loc{
+  margin-top:10px;
+  font-size:12px;
+  color:#475467;
+}
+.flash-price-col{
+  width:152px;
+  padding:58px 24px 0 0;
+  justify-content:flex-start;
+}
+.f-orig{
+  font-size:11px;
+  color:#475467;
+}
+.f-now{
+  color:#bf1d52;
+  font-size:24px;
+  font-weight:600;
+  display:inline;
+}
+.f-night{font-size:12px; display:inline;}
+.btn-claim{
+  background:#bf1d52;
+  border-radius:8px;
+  padding:9px 22px;
+  font-size:12px;
+}
+
+.hotel-card{
+  height:288px;
+  border:none;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 7px 18px rgba(16,24,40,.08);
+  margin-bottom:20px;
+}
+.hotel-img{
+  width:360px;
+  height:288px;
+}
+.hi2{background:url('https://i.ibb.co/d0vDyHwX/Lumina-Beach-Villas.png') center center/cover no-repeat;}
+.hi3{background:url('https://i.ibb.co/fV3BC2cJ/The-Palms-Sanctuary-1.png') center center/cover no-repeat;}
+
+.top-choice-badge{
+  top:18px;
+  left:20px;
+  border:none;
+  color:#0065c9;
+  background:#e9f3ff;
+  font-size:12px;
+  padding:6px 12px;
+}
+.hotel-body{
+  padding:28px 28px 28px;
+}
+.hb-top{
+  margin-bottom:8px;
+}
+.hb-top > div:first-child{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.h-name{
+  font-size:24px;
+  font-weight:500;
+}
+.h-stars{
+  margin-top:0;
+  font-size:17px;
+}
+.score-box{
+  min-width:122px;
+  padding:12px 14px;
+  border-radius:9px;
+  background:#e8f2ff;
+}
+.sc-label{
+  display:inline;
+  font-size:16px;
+  font-weight:800;
+}
+.sc-num{
+  display:inline;
+  font-size:16px;
+  color:#0065c9;
+  margin-right:4px;
+}
+.sc-rev{
+  margin-top:3px;
+  font-size:11px;
+}
+.sc-ex,.sc-exc,.sc-gr{color:#0065c9;}
+.h-loc{
+  font-size:16px;
+  margin-bottom:18px;
+  color:#475467;
+}
+.h-loc svg{
+  width:15px;
+  height:15px;
+  stroke:#475467;
+}
+.h-tags{
+  gap:10px;
+}
+.h-loc,
+.h-tags{
+  transform: translateY(-10px);
+}
+.h-tag{
+  background:#eef0f5;
+  border:none;
+  border-radius:4px;
+  padding:5px 10px;
+  font-size:12px;
+}
+.h-note{
+  font-size:13px;
+  color:#667085 !important;
+}
+.h-now{
+  color:#bf1d52;
+  font-size:24px;
+  font-weight:600;
+}
+.h-orig{
+  color:#475467;
+  font-size:11px;
+}
+.h-night{font-size:13px;}
+.btn-book{
+  background:#bf1d52;
+  border-radius:9px;
+  padding:14px 30px;
+  font-size:18px;
+  font-weight:500;
+  margin-top:10px;
+}
+.pagination{
+  margin-top:16px;
+}
+.pg-btn{
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  font-size:16px;
+}
+.pg-btn.act{
+  background:#0065c9;
+  border-color:#0065c9;
+}
+
+footer{
+  background:#f6f8fb;
+  padding:58px 30px 28px;
+}
+.f-grid{
+  max-width:1380px;
+  margin:0 auto 16px;
+  grid-template-columns:2.5fr 1fr 1fr 1fr;
+}
+.f-name{
+  font-size:25px;
+}
+.f-brand p{
+  max-width:500px;
+  font-size:15px;
+}
+.f-col h4{
+  font-size:14px;
+}
+.f-col a{
+  font-size:14px;
+}
+.f-bot{
+  max-width:1380px;
+  margin:0 auto;
+  border-top:none;
+  font-size:14px;
+  font-weight:400;
+}
+
+@media (max-width: 900px){
+  .top-search{padding:18px;}
+  .ts-row{flex-direction:column;}
+  .ts-field,.ts-dates,.ts-travelers,.btn-update{width:100%;min-width:0;}
+  .layout{display:block;padding:18px;}
+  .sidebar{display:none;}
+  .hotel-card{height:auto;}
+  .hotel-img{display:none;}
+  .flash-img{display:none;}
+  .flash-row{height:auto;}
+}
+
+
+.ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex:0 0 14px}
+.ico.dark{color:#111827}
+.ico.muted{color:#6b7280}
+.ico-red{color:#be1238}
+.flash-loc,.h-tag,.flash-label{display:flex;align-items:center;gap:6px}
+
+
+/* Figma exported icon images: emoji replacement only */
+.icon-img{display:inline-block;object-fit:contain;vertical-align:middle;flex:0 0 auto}
+.icon-top{width:22px;height:22px}
+.icon-filter{width:18px;height:18px}
+.icon-flame{width:20px;height:20px}
+.icon-small{width:14px;height:14px}
+.h-tag .icon-img{width:14px;height:14px}
+.h-loc .icon-img,.flash-loc .icon-img{width:14px;height:14px}
+
+/* Link search result actions to room page */
+.flash-img,
+.hotel-img,
+.btn-claim,
+.btn-book{
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+<a class="nav-logo" href="page1-2.html">T-<span class="blue">Goda</span></a>
+<ul class="nav-links">
+<li><a class="active" href="page1-2.html">Hotels</a></li>
+<li><a href="#">Flights</a></li>
+<li><a href="#">Bundles</a></li>
+<li><a href="#">Activities</a></li>
+</ul>
+<div class="nav-right">
+<button class="btn-signin">Sign In</button>
+<button class="btn-create">Create Account</button>
+</div>
+</nav>
+<div class="top-search">
+<div class="ts-row">
+<div class="ts-field ts-dest">
+<img alt="" aria-hidden="true" class="icon-img icon-top" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAUCAYAAACeXl35AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAgJJREFUeAGtlV9O20AQxr9Zh75UVDlCeoLCCUoatVKfSt+qOlLcExBOQHyCkhsYERBv8IYEROYG5AaEE8AzxLvM7pgEh4SwJp+0yXj2z8+7OzMmTKt5vgFNmwjoFwxq4jQDGBogu49x9HOId4jG1uZxFaufdhjSfnWGQYIVtY2kfocSUmPYx9XUwYjsQjFG95/Ra5BrOltnX5fbHb9ihJFJEaVVlJDsMLxIGNTiNuSjrPPbD2eOjtIaMoYZU+OnE36Z3/AUuTuDSt3OAlqfC3sOHekrtniHuo7e90t4SHEwRGKak4UwKzdGd2WKasFTivf4xVlZ1i30hBctNPu3CPvXCNPphS/z/w14A0Frzjr8MSh2UQf22IhTg/RuoatSkbH0lDZewDkiTKJQIneikimRA82Ns/6erU0Bt13UWlhm4kLfeCwN4KkKbHgDW1BcXYDJAvuNhH+TmbNISXEg4w1ULjrF3HpTMv85rTHpq7ON3oOnlOQRceM7e9A7C2cEKx0JJN69Zw4K0KpC/yBlqz0jBSYKz9t5ReIioWKUkABtMhNkAZsC0wFkZX2k/jtbcxC9pUjMBVrtNzjXjE3+KlSQyl3lsjYFx/lTjIPGLkqKXniaXMjBx2Yw5O9f3fmCD6kkOe2h9y3CO0QzvU9Qe6+i6jJg84FFKJYFW6xmv+PaEvUIv5CotLFR8kIAAAAASUVORK5CYII="/>
+<div><div class="ts-field-label">Destination</div><div class="ts-field-val">Bali, Indonesia</div></div>
+</div>
+<div class="ts-field ts-dates">
+<img alt="" aria-hidden="true" class="icon-img icon-top" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAUCAYAAACAl21KAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAJRJREFUeAHtlNEJgDAMRC/SARzBXRxDwRncQDdwCMfQWXQDXUBqqlKFCta2P4IPAgmU47iUAFfyXm71xM27CIEgZF0Boob7GC5IjOynYqF+YLkEfsxCi7QpwYU9qzhgRjZbsiCYI6E7v4zCOTKF1HdQZTsfCFOa3s0H59b+jL6TkXI0wfUWaRUaI5YqVQNXiGYssl4BM9JB5jg6M/0AAAAASUVORK5CYII="/>
+<div><div class="ts-field-label">Dates</div><div class="ts-field-val">Oct 12 – Oct 19, 2024</div></div>
+</div>
+<div class="ts-field ts-travelers">
+<img alt="" aria-hidden="true" class="icon-img icon-top" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAQCAYAAAAFzx/vAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAWRJREFUeAHVlE9OwkAUxr83LbhxATeAEwg3gBBN3LE0gkm5ATcAToCeAIiNcac7E0kTPAF4AnuELonUjm+mRdKURWsJCb9k0pn3Ov36vflD2MfNWwVmYQJQjUclQC7gb3p4vnaRE9ovVlyGQjE8+N/1vKIiEdHOlBjNYIoytyo7nOmYeTZBTpKCoEYoTENMmx43F6bRD3OyhsMLcuniT2C93pa3hMML0ko/NsFYr2f7pYRCcRAlP5ATMxmhHny55O1k8eaxcF7kSqr/IA8GWchJ0qFeM1HH1o0SUn2D6jp3asTPYXfeQEBt9n2xO/QadilXCPAJIV9hXy7wT0LB23cLZAx4VEk1S8KF/Bnh6WqKjAh0nQGEMdFier3kAxA0+Vapwm6RbuoCUDGVI3L1u2pOZ97PKkjoOF+RsxF/fJhq1p3TZ5djqFLbrTIyIP7KmFZM8di6j3qZL4LdOew6EkdA4Mj8AtzOYeKr8GTXAAAAAElFTkSuQmCC"/>
+<div><div class="ts-field-label">Travelers</div><div class="ts-field-val">2 Adults, 1 Room</div></div>
+</div>
+<button class="btn-update">Update Search</button>
+</div>
+</div>
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="filter-card">
+<div class="filter-hd">
+<img alt="" aria-hidden="true" class="icon-img icon-filter" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAMCAYAAABvEu28AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAADtJREFUeAHt0LENACAIRNE7V3MNx3MNZ9POAAWEhJLfEXLNI9a5KGigi6K6svB7/n1jx9H9WnyBayvDfia0CCI6Urr8AAAAAElFTkSuQmCC"/>
+      Filters
+    </div>
+<div class="fs">
+<div class="fs-title">Price Range</div>
+<div class="price-rng"><span>$0</span><span>$1000+</span></div>
+<input class="price-slider" max="1000" min="0" type="range" value="700"/>
+</div>
+<div class="fs">
+<div class="fs-title">Property Type</div>
+<div class="fo"><input id="ph" type="checkbox"/><label for="ph">Hotels</label></div>
+<div class="fo"><input id="pr" type="checkbox"/><label for="pr">Resorts</label></div>
+<div class="fo"><input id="pa" type="checkbox"/><label for="pa">Apartments</label></div>
+<div class="fo"><input id="pv" type="checkbox"/><label for="pv">Villas</label></div>
+</div>
+<div class="fs">
+<div class="fs-title">Star Rating</div>
+<div class="fo">
+<input id="s5" type="checkbox"/>
+<label for="s5"><span class="stars">★★★★★</span></label>
+</div>
+<div class="fo">
+<input id="s4" type="checkbox"/>
+<label for="s4"><span class="stars">★★★★<span class="e">&#9734;</span></span></label>
+</div>
+</div>
+<div class="fs">
+<div class="fs-title">Facilities</div>
+<div class="fo"><input id="fw" type="checkbox"/><label for="fw">Free Wi-Fi</label></div>
+<div class="fo"><input id="fp" type="checkbox"/><label for="fp">Swimming Pool</label></div>
+<div class="fo"><input id="ff" type="checkbox"/><label for="ff">Fitness Center</label></div>
+<div class="fo"><input id="fs2" type="checkbox"/><label for="fs2">Spa</label></div>
+<div class="fo"><input id="fk" type="checkbox"/><label for="fk">Parking</label></div>
+<div class="fo"><input id="ft" type="checkbox"/><label for="ft">Pet Friendly</label></div>
+</div>
+<div class="fs">
+<div class="fs-title">Review Score</div>
+<div class="fo"><input id="r9" type="checkbox"/><label for="r9">Superb 9+</label></div>
+<div class="fo"><input id="r8" type="checkbox"/><label for="r8">Very Good 8+</label></div>
+<div class="fo"><input id="r7" type="checkbox"/><label for="r7">Good 7+</label></div>
+</div>
+<div class="fs">
+<div class="fs-title">Neighborhood</div>
+<div class="fo"><input id="np" type="checkbox"/><label for="np">Patong</label></div>
+<div class="fo"><input id="nk" type="checkbox"/><label for="nk">Karon</label></div>
+<div class="fo"><input id="na" type="checkbox"/><label for="na">Kata</label></div>
+<div class="fo"><input id="nm" type="checkbox"/><label for="nm">Kamala</label></div>
+</div>
+<div class="fs">
+<div class="fs-title">Bed Type</div>
+<div class="fo"><input id="bs" type="checkbox"/><label for="bs">Single</label></div>
+<div class="fo"><input id="bd" type="checkbox"/><label for="bd">Double</label></div>
+<div class="fo"><input id="bk" type="checkbox"/><label for="bk">King</label></div>
+</div>
+</div>
+<div class="map-w">
+<div class="map-bg"></div>
+<!-- <button class="map-btn-abs"><svg class="ico" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24"><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"></path><path d="M9 3v15"></path><path d="M15 6v15"></path></svg><span>View on Map</span></button>
+ --></div>
+</aside>
+<!-- RESULTS -->
+<div class="results">
+<div class="results-hd">
+<div class="res-count">245 properties in Bali</div>
+<div class="sort-row">Sort by: <select class="sort-sel"><option>Recommended</option><option>Price: Low to High</option><option>Price: High to Low</option></select></div>
+</div>
+<!-- FLASH DEALS -->
+<div class="flash-box">
+<div class="flash-hd">
+<div class="flash-label"><img alt="" aria-hidden="true" class="icon-img icon-flame" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAATCAYAAACZZ43PAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAhhJREFUeAGNU11u2kAQnlkgdtM++LEKqeqcIOQG+M2Q/sAJyhHICWhOkOYENCdwpAaI1Ad8g/gGddWgPtYPVWJT2OnsLg6ORX5GsrwezzfzzTezAA/Y5LXvjuutKTxhYpPzot7qU0VcAWATnrBq2cFVTxjYh2faPQajHX+owYgJPNNEATxAFD0Fpip5ABTm/mLMaKc9DFif3If6R93vIYihOi8kdT/8npyP37Q6IDEwYRQSgYOIDfNJcXZze9BNwkQzQEJdhRCOFVid278m5xLwiI+xElODTWsxv11r+4UuiIXqcXs23iv3GLhNx1680pXT6t/IBtuhReWKWThLlF4VSHRUI1LS6QaNoBuHqmpYcCWswykiDMQSO4IPbzUVsQjLYLVMRcFgrZxuk9v6qDTQ9A5n36MymAROLX7KSQ5n42iVyN24iTlYiaUF25AkNwEEP9Xh267fLIMJQFWKyklG9XZjhY8EzzDUmaTQCQjxcw6e1268rLbl3SWpoBmdJL3qKgZV5QqJKX8k86U8sKpmRFlN7nXjy1gFBm7Hsf7N/6gYwTF80X4YEYUn3l9fMgM640k6iqYCa3JJencf7DR1jGbg6PZM9a+t64tQ38asZvW5wj7kq8q29XL7JLD9Y0jTRAoYYP5j3d7RKqkxQzP7wq5P8KjRWVa77a8WbJ0gt8nuuybRskcgGgi0bzA8KcSQF0fTLsb/Bx1A4jnaWvmLAAAAAElFTkSuQmCC"/><span>Flash Deals for You</span></div>
+<div class="flash-timer-row">
+          Ends in:
+          <div class="timer-blocks">
+<span class="t-blk" id="th">08</span><span class="t-sep">:</span>
+<span class="t-blk" id="tm">45</span><span class="t-sep">:</span>
+<span class="t-blk" id="ts">12</span>
+</div>
+</div>
+</div>
+<div class="flash-row">
+<div class="flash-img fi1"><div class="flash-off">60% OFF</div></div>
+<div class="flash-body">
+<div class="flash-name">Mandala Sky Luxury Villas</div>
+<div class="flash-stars">★★★★</div>
+<div class="flash-loc"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/><span>Uluwatu, Bali • Cliff-top view</span></div>
+</div>
+<div class="flash-price-col">
+<div class="f-orig">$1,200</div>
+<div><span class="f-now">$480</span><span class="f-night"> /night</span></div>
+<button class="btn-claim">Claim</button>
+</div>
+</div>
+<div class="flash-row">
+<div class="flash-img fi2"><div class="flash-off">45% OFF</div></div>
+<div class="flash-body">
+<div class="flash-name">Emerald Jungle Retreat</div>
+<div class="flash-stars">★★★★</div>
+<div class="flash-loc"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/><span>Ubud, Bali • Private Sanctuary</span></div>
+</div>
+<div class="flash-price-col">
+<div class="f-orig">$450</div>
+<div><span class="f-now">$247</span><span class="f-night"> /night</span></div>
+<button class="btn-claim">Claim</button>
+</div>
+</div>
+<div class="flash-row">
+<div class="flash-img fi3"><div class="flash-off">35% OFF</div></div>
+<div class="flash-body">
+<div class="flash-name">Seminyak Shores Club</div>
+<div class="flash-stars">★★★★</div>
+<div class="flash-loc"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/><span>Seminyak, Bali • Beachfront Bliss</span></div>
+</div>
+<div class="flash-price-col">
+<div class="f-orig">$680</div>
+<div><span class="f-now">$442</span><span class="f-night"> /night</span></div>
+<button class="btn-claim">Claim</button>
+</div>
+</div>
+</div>
+<!-- HOTEL 1 -->
+<a class="hotel-card" href="room145.html" style="display:flex;">
+<div class="hotel-img hi1">
+<div class="top-choice-badge">
+<img alt="" aria-hidden="true" class="top-choice-icon" src="Icon (3).png"/>
+          Top Choice
+        </div>
+</div>
+<div class="hotel-body">
+<div class="hb-top">
+<div>
+<div class="h-name">The Azure Serenity Resort</div>
+<div class="h-stars">★★★★★</div>
+</div>
+<div class="score-box">
+<div class="sc-num">8.9</div>
+<div class="sc-label sc-ex">Excellent</div>
+<div class="sc-rev">1,240 reviews</div>
+</div>
+</div>
+<div class="h-loc">
+<img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/>
+          Ubud, Bali • 2.5 km from center
+        </div>
+<div class="h-tags">
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAKCAYAAACE2W/HAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAASVJREFUeAFtUcFNw0AQ3FkHJMTHL2QLEq2gAOgA0kE6iEtIB3EqQHSQDggVJHRgKuCQQPLznnx8mz3HlpLI87Cs0czs7B6oQ5pKenXNRQA9Q+kJIIm8KjkFVdDwUf+5da9H/NzkMkuYX6kTk9IPAa4VQB/NnB54dUq6igHI7mQJ4tImeDO8hVFY1845OkImImhQkmJ+yA3liImhUBcSnUZDrJzdPhQEbaeHJlT/nnbefxcWUKLhLSujrZqKpN45n09kgcBLpa5aj1gRuq5/3epkx4h8LDNSfu8rK1CpwjOFFzvO3DixilMz7+gc+eR+Eaef83HHbCzFMQcaQGZKJLyNZ9DGdq9PjxXBQ0Zc8qx9GkA0sf8BDBqVw8aqfFnEJy7CZkizBxnNfB3l0+nEAAAAAElFTkSuQmCC"/><span>Free Wi-Fi</span></div>
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAVCAYAAABc6S4mAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAArlJREFUeAHFVb1uGkEQntl1pFhG4uxI0aGAvTHpzSPgLp15A+AJjLt0SZ4gUKYylKmMnwB4gpA6wlrHxiBXh0QSR9HtZPbg+D1DYinySFfcfrPzv98gzIibVFkE0UAAzwC1gagGPjT7fa0hQhK7qoRGvCUAhwiqd9/Niedpb1ZHRF20FxAwiyhOUWLjeULlFnXcF+kCGPHB6tp/RChsxvBsUW/OgaQnHivORcA3lZTizN1V+flzk18ODbOOo5x7HXS7X9s3VxfbtGFeEmIREPTUnqjOOuFSDiBC/qpEXHLdv+pUSZpDtL2IcELgl5cuElQWjySskKHnec92nE/GwGs27wZOCHMxJ84B6PNYfOeSe7XNQzHg72Ove/Fm0QbCGnFdpVCKBmuquWCFKfS/6dq6+/IhxmczGQ68Lw9ysMr4vziJLJFSyvn1W3yeGudGC6yRj8GEoDBZIJxM1Kpy3dsDN/kqC2CyKMD7KUzV0/Pjl0ilc0SUMT62b3udOjyWBBnYepMUJUQ6GB+37oamHD4ay1Fclzxzkwpg5qh+V1dDI5Y2COmI34xDgB75pnbb00FW6Kb2TwVBLuSUiRBpEthEe874UmhEbcYtISrLW4uwAagjmAomkvsUeGIOIqBzpgBmRjqC5WRb/JT1WpzwgA1mRjFgcSMAeEqMNGVLEUHKPEbCl2WmYCcgP4725rrzLjSVSKkcgiyEuAG/zi+7OilZKl1AggKgr+F/y2RMA37HcRPBNPvXuhliloKfbsmcxTky28T67BKy+OaW4EZzRgs4WsPcjGNuQmbWs91Qtnx2Mvj3eImLxjiXYU+AKM0NCQ8IYxXraNLkEQCX/LDitrYQJSvwYEgMDDiQvakfLIrxxTaBOGS6VXbh8JY4CZfNaMNhyy6hEOe6vg8332gIoPJDjnCrx6Wshfgfcw9lVwy96foAAAAASUVORK5CYII="/><span>Pool</span></div>
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAYAAACwXJejAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAKxJREFUeAGtkcEJAjEQRf/Pag8rCEYrsZWtQKxA7GA7EEuwAi3BCpZBhd1jvHiSjJPDihAXLw4hzJA3n58ZTqYLVWVF6EaJPYhZd22qsvQeI+4IR4eBYOGOBJcp/wqZiDdF39eDSp/hSASYn9RpHSuNuGeQmd2yl6adcawzqL00NRRry8OjiPNORDIoXcp4NjAEkZDqBLa3hmk0b+in8T9DT4j97JC9kmLrOr0ATHo3Tv5simcAAAAASUVORK5CYII="/><span>Breakfast</span></div>
+</div>
+<div class="h-footer" style="transform: translateY(-22px);">
+<div class="h-note red">Only 2 rooms left at this price!</div>
+<div class="h-price-col">
+<div class="h-orig">$320</div>
+<div><span class="h-now">$284</span><span class="h-night"> /night</span></div>
+<button class="btn-book">Book Now</button>
+</div>
+</div>
+</div>
+</a>
+<!-- HOTEL 2 -->
+<div class="hotel-card">
+<div class="hotel-img hi2"></div>
+<div class="hotel-body">
+<div class="hb-top">
+<div>
+<div class="h-name">Lumina Beach Villas</div>
+<div class="h-stars">★★★★</div>
+</div>
+<div class="score-box">
+<div class="sc-num">9.2</div>
+<div class="sc-label sc-exc">Exceptional</div>
+<div class="sc-rev">856 reviews</div>
+</div>
+</div>
+<div class="h-loc">
+<img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/>
+          Seminyak, Bali • Beachfront
+        </div>
+<div class="h-tags">
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAWCAYAAAAvg9c4AAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAg5JREFUeAG1lE1u00AUx99/bAQSGy9TOUITJNb1DZqcAG5AOQHcILlB2xOUnqDNCdIbNBeAGlHULL0EIc/jvZlJcVw7pJF4m8Tz8Zv/+wRtscHQjuXniAhjQyiYKPMbzEsHlGA3p5quV6uybN5DPwxTCIx2MMfuFDWdreGPoAev7Cdy5uTRRaIrMOZBCtvwIB89HGAuueaJgk1L4bQLqCYH34HclMTf1d3X2f3dlzGnbgTQVXgIFs+w2FCqQJCZxWeXZHDBNSqACzk0lngetlUlCWUMs9BYC7xC4iY/ynLpoYOBtUjNbXStvP9+O2orlSMWNWbEeB+XKr3cBkavxFKc/xWBC+owCZU+dszkJuJfKUtZF9BD8/xN0cwyM1W0xRLZB4fS6gJ6qEN93Lpn+4B5bouuGLbPGSY+3FjA5vdTgZ5hgCK6EkpDQhE7aS9gUBrj4xzmesFjpZv2BXpo88MxnTXVaqk5MpdNYP2TqsFwtNC9fijTN/0jsc20U6CFr1jGORKzENm2qdCkuNRqQYJesAwfhIIFv/WwlD8EsbBt4Hrfh0nbsgdsJKrX0eUiy2xGv33vhth2xNC3oaxtA5vnxn2OCcpevDQnuyTlX2Df+/nw9amMto8PiztmObdSGbWI0ApqjD4PlVmR/arNjWTL7grcBkZ78ynATjCtcxRNFdOepuCD4ehGRyT9D/sDmGVEZgbuodIAAAAASUVORK5CYII="/><span>Private Beach</span></div>
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAVtJREFUeAFtkTFOAlEQhueftyYU4C6FyRoxWfAAQmkl3IAbsKWd4QTYWWpnzQmQE+gNhN6wa0TBblFiLOSN84whhPV17/3z/vnmH0P/nLAS9Yq7AZbvWbqtIVccRhE8Tkgknb0k1W3dbD8Ug/KAgREBYbHkL5Yf2WhT55w7oWmN7YpQH0AnhxQe1BKQZEIYwdgxWXRm06ShfyN8OzTqWtAphOpCdqjdKVKnIVhAlq/WVl9/jkw95R4DkoLZZ3V4soJ09pzE4tmqsgf7ldoAhu908P6nsdXX6eRC6ReuFipeE8mxYrR+51AUXvGDWNKUJo3N5IS4xeqqH9DU7JtOnKdp6gYWpnU62KFzUqT59PHeLLMsKwXlBQQ3GuObi7Hk+wVYnHnG75f3gksQx2LkxNWuFxceHsWaVo+sKK7uQaitoktvLN4qdp1zmw6iKCisTBsidXdX5luHsVnzA1pAl9McIdkhAAAAAElFTkSuQmCC"/><span>Spa</span></div>
+</div>
+<div class="h-footer">
+<div class="h-note blue" style="transform: translateY(-8px);">Free cancellation before Oct 10</div>
+<div class="h-price-col">
+<div><span class="h-now">$415</span><span class="h-night"> /night</span></div>
+<button class="btn-book">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- HOTEL 3 -->
+<div class="hotel-card">
+<div class="hotel-img hi3"></div>
+<div class="hotel-body">
+<div class="hb-top">
+<div>
+<div class="h-name">The Palms Sanctuary</div>
+<div class="h-stars">★★★★</div>
+</div>
+<div class="score-box">
+<div class="sc-num">8.4</div>
+<div class="sc-label sc-gr">Great</div>
+<div class="sc-rev">2,102 reviews</div>
+</div>
+</div>
+<div class="h-loc">
+<img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAW5JREFUeAF1UbFSwkAQ3b0rHK3iFwiONuoM+AVcGCR0ImnskNJKSjrwC/APxM7CwdhFC4mdnamwQkJniaUy3LqnxIkKL5NLbu/t7tt3CDOoQlmhlE0EyPLWIoIQkUKN+jTwvchw0Cx5p1Ln3zYQPXDE43cMGlKAWCXgB7VtElDtlbNCyCeNyBWuWpCAKh2mkCbXAGTRu95F23E9rmj17roK5sAkCJoMQVNNsI4cmtbxoVNp5x2X1Jc0gMC/jAggBAE5YYZhfeOYLACPvr+QSTQYzWIw0sjDzKAJakT6wriQIGf44A3zxUqLnTjRH9N0EHjjv5oLbKmWsscG2EKv6DNjoFgSzX/DqbI1lfKc3eiwU4EIPFMNuSXWVcmt/mJzAWSfY0nSLMNB/zG9sbWKBI219Z3b6KX/yvKaiNgQKA7u/W74c4Mx7KLb4cA+W3XDdlY1Ui3wu534XCbJ0eDZS29uL3OCIR4niQthbm1e/BNdlZKpppXb9wAAAABJRU5ErkJggg=="/>
+          Nusa Dua, Bali • 0.8 km from beach
+        </div>
+<div class="h-tags">
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAARCAYAAADDjbwNAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAbRJREFUeAG1VNFRwkAQ3b3kwy+NH85EgfHQAqADpQK1AqECxwqkBKiAdKAdgB1QgOIhkyGOP4fDhx9w614GEIbAhDHuDxfevX27724PfV9KdPERAMvwt9ATMpXPUHWTQIGOaGcgYsNzUbSPcjIxFx7nzyheIATG4PMKiNRKhRH0EeBhBiV2thAiwloUvgbL4C6YX5BVJNHaJCYgo4gGKiA0tdnnmo3ufEFAHt8LucKe7Ix1aGLqCKK+JBZ3trDuHyO2MTPrtoTnCHG3sI5P656EeYIMQ0ydBhFd2fXvGU1RR+9K+bnzKgi6IAMjnJpGFCmVJmkSzy8UNQLG+PIZzbu5Xk5ABAHv7W8T4VSlJJ5AKhM/BsSztn4ZkBRPYZN3loHwFtLGFp4Vcvl+xtWigAOuwuMXoPkR9hr2v5N8sWQr4unX1pLE/Cl43MnIHYY9aUH2M2A/uRJzar89T3o89Z71xZC4icKXTpJQWh4uCHl5yYPWjlsF6gjrLfOsJcPBWxE2RFqeM1+Mv7Ta3z+0wkxEyb97djM5VBlrrTcJpeXhWoX8nODUKXP7+tuddLVSG0V24f0AF2cce9fCuk0AAAAASUVORK5CYII="/><span>Airport Shuttle</span></div>
+<div class="h-tag"><img alt="" aria-hidden="true" class="icon-img icon-small" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAAR9JREFUeAF9UcFNw0AQ3F1jQpAdHx9kSzhahQp48krSQTqADoAqeIYSQgXQBfAi6eAshAR8OIMRIISXO0uWjGRnP6fdm9mZm0OlWG32YeIT6F/EOaIsyxKy50d9AS210Q9hAkJXAmAQQNkZoy9T6CiiErQFGnFgFC2eTJ+01p0EZ8OBEcGAIEMJY1hTXjBQbMFsNx+CyAqFFoGKdJGbVSsjGY5OY2au+zjl42RvJPGQj5o4F06lUOSvt4Uxpr4o3swyiKKsqRTbjX6PbraDKPPaVP+RBhEi0hwJ1NeHnHldj3OkMNzJLfocsIp7i3pyR10EZ8MeJ3Vvg1m8POhrbAPbDNT3D907GyLV/1za8fjzXQ66BCBJ92eOuJvyrDn/A7KsaWOqmsZFAAAAAElFTkSuQmCC"/><span>Gym</span></div>
+</div>
+<div class="h-footer">
+<div class="h-note gray" style="transform: translateY(-8px);">Breakfast + Dinner deal available</div>
+<div class="h-price-col">
+<div><span class="h-now">$189</span><span class="h-night"> /night</span></div>
+<button class="btn-book">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- PAGINATION -->
+<div class="pagination">
+<button class="pg-btn">
+<svg fill="none" height="13" stroke="#374151" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button class="pg-btn act">1</button>
+<button class="pg-btn">2</button>
+<button class="pg-btn">3</button>
+<span class="pg-dots">...</span>
+<button class="pg-btn">12</button>
+<button class="pg-btn">
+<svg fill="none" height="13" stroke="#374151" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+</div>
+</div>
+</div>
+<footer>
+<div class="f-grid">
+<div class="f-brand">
+<div class="f-name">T-Goda</div>
+<p>Making world travel accessible, affordable, and delightful for everyone since 2024. Your journey starts here.</p>
+</div>
+<div class="f-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li></ul></div>
+<div class="f-col"><h4>Support</h4><ul><li><a href="#">Support</a></li><li><a href="#">Mobile App</a></li></ul></div>
+<div class="f-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+</div>
+<div class="f-bot">
+  <div>© 2024 T-Goda Booking. All rights reserved.</div>
+  <div class="f-soc" style="margin-top:10px;">
+    <img src="https://i.ibb.co/NdTFvM7h/Italic-Text.png" alt="Facebook" style="height:24px;">
+    <img src="https://i.ibb.co/NdBZfsfs/Italic-Text-1.png" alt="Twitter" style="height:24px;">
+    <img src="https://i.ibb.co/gLLL2Jy0/Italic-Text-2.png" alt="Instagram" style="height:24px;">
+  </div>
+</div>
+</footer>
+<script>
+let s = 8*3600+45*60+12;
+const th=document.getElementById('th'),tm=document.getElementById('tm'),ts=document.getElementById('ts');
+setInterval(()=>{
+  if(s<=0)return; s--;
+  th.textContent=String(Math.floor(s/3600)).padStart(2,'0');
+  tm.textContent=String(Math.floor(s%3600/60)).padStart(2,'0');
+  ts.textContent=String(s%60).padStart(2,'0');
+},1000);
+</script>
+<script>
+(function(){
+  const roomUrl = 'page3.html';
+  document.querySelectorAll('.flash-img, .hotel-img, .btn-claim, .btn-book').forEach(function(el){
+    el.addEventListener('click', function(event){
+      event.preventDefault();
+      window.location.href = roomUrl;
+    });
+  });
+})();
+</script>
+</body>
+</html>
